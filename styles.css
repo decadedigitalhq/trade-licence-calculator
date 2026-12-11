@@ -361,6 +361,44 @@ button.calc-btn:active { transform: translateY(1px); }
 
 .licence-card .lc-note a { color: var(--amber); font-weight: 600; }
 
+/* Next steps under the result (Dec 2026) */
+.next-steps { margin-top: 14px; }
+.ns-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--amber-deep);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.ns-text { flex: 1; min-width: 0; font-size: 0.9rem; color: var(--ink-soft); line-height: 1.45; }
+.ns-text strong { color: var(--ink); }
+.ns-btn {
+  flex-shrink: 0;
+  display: inline-block;
+  background: var(--amber-deep);
+  color: var(--ink);
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font: 700 0.88rem var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ns-btn:hover { background: var(--amber); }
+.ns-btn.ns-alt { background: var(--steel-deep); color: var(--paper); }
+.ns-btn.ns-alt:hover { background: var(--steel); }
+.ns-note { font-size: 0.75rem; color: var(--ink-faint); margin: 2px 0 0; }
+#remind { scroll-margin-top: 150px; }
+@media (max-width: 560px) {
+  .ns-item { flex-direction: column; align-items: stretch; }
+  .ns-btn { text-align: center; white-space: normal; }
+}
+
 /* ---------- Fee ledger table ---------- */
 
 .ledger {

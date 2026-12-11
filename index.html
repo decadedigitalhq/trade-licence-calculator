@@ -239,7 +239,7 @@
 
   <h2>Get a reminder before it expires</h2>
   <p>Free: one email 3 months before your licence expires and one a month before, with that year's fee. We delete your details after your expiry month. <a href="/reminders">How it works</a>.</p>
-  <form class="remind-form" action="/api/remind" method="post" novalidate>
+  <form class="remind-form" id="remind" action="/api/remind" method="post" novalidate>
     <div class="field-row">
       <div class="field">
         <label for="h-state">State</label>
@@ -519,7 +519,26 @@ function calculateFee() {
       '<div class="lc-meta">' + esc(t[0]) + '</div>' + perYear +
       (tip ? '<div class="lc-meta">' + esc(tip) + '</div>' : '') +
       '<div class="lc-note"><strong>If you\'re late:</strong> ' + esc(o.late) + '<br>Renew with: ' + esc(o.who) + '. <a href="' + o.src + '" target="_blank" rel="noopener">Check the official fee page →</a></div>' +
+    '</div>' +
+    '<div class="next-steps">' +
+      '<div class="ns-item">' +
+        '<div class="ns-text"><strong>Don\'t get caught late.</strong> Free email 3 months and 1 month before your ' + esc($('state').value) + ' ' + esc($('trade').value) + ' licence expires.</div>' +
+        '<button type="button" class="ns-btn" id="nsRemind">Set a reminder</button>' +
+      '</div>' +
+      '<div class="ns-item">' +
+        '<div class="ns-text"><strong>Renewing?</strong> Most head contractors also ask for a current public liability Certificate of Currency. Compare quotes from several insurers in one go.</div>' +
+        '<a class="ns-btn ns-alt" href="https://insure.bizcover.com.au/OccupationSelection?utm_source=DDHQ&utm_medium=Form&utm_campaign=DDHQ" target="_blank" rel="sponsored nofollow noopener">Compare at BizCover →</a>' +
+      '</div>' +
+      '<p class="ns-note">BizCover is an affiliate link. We may earn a commission at no extra cost to you.</p>' +
     '</div>';
+  $('nsRemind').addEventListener('click', function () {
+    var form = $('remind');
+    $('h-state').value = $('state').value;
+    $('h-trade').value = $('trade').value;
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(function () { $('h-month').focus({ preventScroll: true }); }, 400);
+    if (window.tlcTrack) window.tlcTrack('reminder_prompt_click', { state: $('state').value, trade: $('trade').value });
+  });
   if (window.tlcTrack) window.tlcTrack('calculate', { state: $('state').value, trade: $('trade').value, option: o.name, term: t[0] });
 }
 
