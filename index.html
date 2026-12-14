@@ -101,7 +101,7 @@
 <main>
   <div class="eyebrow">Licence Renewal Fees · NSW · VIC · QLD · WA · SA · 2026-27</div>
   <h1>What's your renewal really cost?</h1>
-  <p class="subtitle">Pick your state, trade and licence type. You'll get the 2026-27 fee, the cost per year, and what it costs if you're late. Every figure is taken from the regulator's own fee page.</p>
+  <p class="subtitle">Pick your state and trade to see the 2026-27 fee, taken from the regulator's own fee page.</p>
   <p class="updated">Fees checked against each regulator on 13 November 2026.</p>
 
   <div class="calculator">
@@ -312,7 +312,9 @@
       <span class="value"><a href="https://www.tradifyhq.com/mates-rates?referralCode=S6Y2HK" target="_blank" rel="sponsored nofollow noopener">Tradify →</a></span>
     </div>
   </div>
-  <p class="ledger-note">These are affiliate links. If you sign up through them we may earn a small commission, at no extra cost to you. It doesn't change any fee shown on this site.</p>
+  <p class="ledger-note">We have partnered with BizCover Pty Ltd (ABN 68 127 707 975, AFSL 501769) to help you compare and arrange small business insurance. We do not provide advice or arrange insurance and will refer you to BizCover to complete your purchase. BizCover provides general advice only. We may receive a commission from BizCover for policies purchased through this referral.</p>
+  <p class="ledger-note">The Tradify link is a customer referral link. If you become a paying Tradify customer, you and we each get Tradify account credit (their terms apply).</p>
+  <p class="ledger-note">Neither changes any fee shown on this site.</p>
 
   <h2>Frequently asked questions</h2>
 
@@ -497,7 +499,8 @@ function bestValue(o) {
   return 'Best value per year: the ' + best[0].replace(/ years?$/, '-year') + ' term (' + money(best[1] / best[2]) + ' a year).';
 }
 
-function calculateFee() {
+// source: 'select' (picked state/trade), 'button', 'link' (pre-filled URL). null = re-draw only, not counted.
+function calculateFee(source) {
   var opts = currentOptions();
   $('resultDivider').className = 'result-divider show';
   $('resultBox').className = 'result show';
@@ -529,7 +532,7 @@ function calculateFee() {
         '<div class="ns-text"><strong>Renewing?</strong> Most head contractors also ask for a current public liability Certificate of Currency. Compare quotes from several insurers in one go.</div>' +
         '<a class="ns-btn ns-alt" href="https://insure.bizcover.com.au/OccupationSelection?utm_source=DDHQ&utm_medium=Form&utm_campaign=DDHQ" target="_blank" rel="sponsored nofollow noopener">Compare at BizCover →</a>' +
       '</div>' +
-      '<p class="ns-note">BizCover is an affiliate link. We may earn a commission at no extra cost to you.</p>' +
+      '<p class="ns-note">We have partnered with BizCover Pty Ltd (ABN 68 127 707 975, AFSL 501769) to help you compare and arrange small business insurance. We do not provide advice or arrange insurance and will refer you to BizCover to complete your purchase. BizCover provides general advice only. We may receive a commission from BizCover for policies purchased through this referral.</p>' +
     '</div>';
   $('nsRemind').addEventListener('click', function () {
     var form = $('remind');
@@ -539,24 +542,46 @@ function calculateFee() {
     setTimeout(function () { $('h-month').focus({ preventScroll: true }); }, 400);
     if (window.tlcTrack) window.tlcTrack('reminder_prompt_click', { state: $('state').value, trade: $('trade').value });
   });
-  if (window.tlcTrack) window.tlcTrack('calculate', { state: $('state').value, trade: $('trade').value, option: o.name, term: t[0] });
+  if (source && window.tlcTrack) window.tlcTrack('calculate', { state: $('state').value, trade: $('trade').value, option: o.name, term: t[0], trigger: source });
 }
 
-$('state').addEventListener('change', fillOptions);
-$('trade').addEventListener('change', fillOptions);
-$('option').addEventListener('change', fillTerms);
-$('calcBtn').addEventListener('click', calculateFee);
+// On small screens the fee lands below the fold, so bring the trade field to the top and the fee into view.
+function showFee() {
+  var amt = document.querySelector('.lc-amount');
+  if (!amt || amt.getBoundingClientRect().bottom <= window.innerHeight) return;
+  var top = $('trade').parentNode.getBoundingClientRect().top + window.pageYOffset - document.querySelector('header').offsetHeight - 12;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: top, behavior: calm ? 'auto' : 'smooth' });
+}
+
+// The fee shows as soon as state and trade are both picked. The button only shows before that.
+function onPick() {
+  fillOptions();
+  var ready = !!currentOptions();
+  $('calcBtn').style.display = ready ? 'none' : '';
+  if (ready) { calculateFee('select'); showFee(); return; }
+  $('resultDivider').className = 'result-divider';
+  $('resultBox').className = 'result';
+}
+
+$('state').addEventListener('change', onPick);
+$('trade').addEventListener('change', onPick);
+$('option').addEventListener('change', function () { fillTerms(); calculateFee(null); });
+$('term').addEventListener('change', function () { calculateFee(null); });
+$('calcBtn').addEventListener('click', function () { calculateFee('button'); });
 
 // Links like /?state=NSW&trade=electrician (used in reminder emails) open the calculator pre-filled.
-(function () {
+// Waits for DOMContentLoaded so analytics.js (deferred) is ready and the view is counted.
+document.addEventListener('DOMContentLoaded', function () {
   var q = new URLSearchParams(location.search);
   var s = q.get('state'), t = q.get('trade');
   if (s && t && FEES[s + '-' + t]) {
     $('state').value = s; $('trade').value = t;
     fillOptions();
-    calculateFee();
+    $('calcBtn').style.display = 'none';
+    calculateFee('link');
   }
-})();
+});
 </script>
 
 </body>

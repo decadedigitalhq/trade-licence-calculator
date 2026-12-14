@@ -47,6 +47,7 @@ async function sendMail(env, to, subject, text) {
 }
 
 // ---------- Email wording (Shaun approves before go-live) ----------
+// The BizCover paragraph is BizCover's own approved disclosure (ref BC3757). Don't reword it.
 
 export function confirmEmail(env, rec, token) {
   const link = env.SITE_URL + '/api/remind/confirm?t=' + token;
@@ -101,8 +102,10 @@ ${calc}
 Step-by-step renewal guide:
 ${guide}
 
-While you're renewing: most head contractors ask for a current public liability Certificate of Currency. You can compare quotes from several insurers at BizCover (affiliate link, we may earn a commission at no cost to you):
+While you're renewing: most head contractors ask for a current public liability Certificate of Currency. You can compare quotes from several insurers at BizCover:
 ${BIZCOVER}
+
+We have partnered with BizCover Pty Ltd (ABN 68 127 707 975, AFSL 501769) to help you compare and arrange small business insurance. We do not provide advice or arrange insurance and will refer you to BizCover to complete your purchase. BizCover provides general advice only. We may receive a commission from BizCover for policies purchased through this referral.
 
 ${which === 3 ? "We'll send one more reminder a month before expiry." : "This is our last reminder for this licence. We'll delete your details after " + niceMonth(rec.expiry) + '. You can sign up again for your next renewal.'}
 
