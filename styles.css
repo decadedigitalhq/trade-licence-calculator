@@ -645,3 +645,25 @@ footer p { color: #6c7975; }
 @media (prefers-reduced-motion: reduce) {
   .result { animation: none; }
 }
+
+/* Decade Digital HQ house banner (homepage + state guides) */
+.ddhq-banner { margin: 28px 0; background: #0E1A2B; color: #F5F3EE; border-radius: var(--radius-lg); padding: 18px 20px; border-left: 5px solid #FF4D2E; }
+.ddhq-tag { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #DCE3EC; margin-bottom: 8px; }
+.ddhq-body { display: flex; gap: 20px; align-items: flex-end; justify-content: space-between; }
+.ddhq-banner .ddhq-copy p { margin: 0; color: #DCE3EC; font-size: 15px; line-height: 1.5; }
+.ddhq-banner .ddhq-copy .ddhq-head { font-family: var(--display); font-size: 26px; line-height: 1.1; text-transform: uppercase; color: #fff; margin-bottom: 6px; }
+.ddhq-offer { flex: 0 0 auto; text-align: right; }
+.ddhq-banner .ddhq-offer p { margin: 0; }
+.ddhq-banner .ddhq-price { font-family: var(--display); font-size: 34px; line-height: 1; color: #fff; }
+.ddhq-price span { font-family: var(--mono); font-size: 12px; color: #DCE3EC; text-transform: uppercase; }
+.ddhq-banner .ddhq-time { font-family: var(--mono); font-size: 11px; color: #DCE3EC; margin: 4px 0 10px !important; }
+.ddhq-btn { display: inline-block; background: #FF4D2E; color: #0E1A2B; font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: var(--radius-sm); }
+.ddhq-btn:hover, .ddhq-btn:focus-visible { background: #fff; color: #0E1A2B; }
+.ddhq-banner .ddhq-copy .ddhq-deal { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(220,227,236,.25); color: #fff; }
+.ddhq-code { font-family: var(--mono); background: #FF4D2E; color: #0E1A2B; padding: 1px 6px; border-radius: 3px; font-weight: 700; }
+.ddhq-banner .ddhq-note { margin: 12px 0 0; font-size: 12px; color: #DCE3EC; }
+@media (max-width: 600px) {
+  .ddhq-body { flex-direction: column; align-items: stretch; gap: 14px; }
+  .ddhq-offer { text-align: left; }
+  .ddhq-btn { display: block; text-align: center; }
+}

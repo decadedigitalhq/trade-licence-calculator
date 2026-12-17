@@ -1,6 +1,7 @@
 /* Trade Licence Calculator AU — analytics
    Loads Google Analytics 4 only when GA_ID is set (Shaun creates the property, Dex adds the ID).
-   Events: calculate (state, trade, option, term), affiliate_click (partner, page), regulator_click (host, page).
+   Events: calculate (state, trade, option, term, trigger), affiliate_click (partner, page), regulator_click (host, page),
+   house_ad_click (placement, page) for the Decade Digital HQ banner.
    No personal data is sent. */
 (function () {
   var GA_ID = 'G-QKPGXSH0PH';
@@ -25,7 +26,9 @@
     var a = e.target.closest ? e.target.closest('a[href^="http"]') : null;
     if (!a) return;
     var page = location.pathname;
-    if ((a.getAttribute('rel') || '').indexOf('sponsored') !== -1) {
+    if (a.hasAttribute('data-house')) {
+      window.tlcTrack('house_ad_click', { placement: a.getAttribute('data-house'), page: page });
+    } else if ((a.getAttribute('rel') || '').indexOf('sponsored') !== -1) {
       var partner = /bizcover/i.test(a.href) ? 'bizcover' : /tradify/i.test(a.href) ? 'tradify' : a.hostname;
       window.tlcTrack('affiliate_click', { partner: partner, page: page });
     } else if (/\.gov\.au$/i.test(a.hostname)) {
